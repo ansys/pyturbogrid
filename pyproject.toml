@@ -32,8 +32,8 @@ priority = "supplemental"
 
 [tool.poetry.dependencies]
 python = ">=3.13,<4.0"
-matplotlib = ">=3.10.9"
-importlib-metadata = ">=9.0.1"
+matplotlib = ">=3.11.2"
+importlib-metadata = ">=10.1.0"
 Jinja2 = ">=3.1.2"
 ansys-turbogrid-api = ">=0.11.0"
 # ansys-turbogrid-api = { path = "../ansys-api-turbogrid/", develop = true } # Uncomment this if you have access to a local repo
@@ -54,10 +54,10 @@ nbconvert = ">=7.17.2"
 nbsphinx = ">=0.9.3"
 notebook = ">=7.6.5"
 numpydoc = ">=1.11.0"
-panel = ">=1.9.5"
-Sphinx = "==8.1.3"
+panel = ">=1.10.0"
+Sphinx = "==9.2.0"
 sphinx-autoapi = ">=3.9.0"
-sphinx-autodoc-typehints = ">=2.0.0"
+sphinx-autodoc-typehints = ">=3.17.4"
 sphinx-copybutton = ">=0.5.2"
 sphinx-gallery = ">=0.22.1"
 
@@ -66,7 +66,7 @@ optional = true
 
 [tool.poetry.group.test.dependencies]
 fabric = ">=3.2.3"
-matplotlib = ">=3.10.9"
+matplotlib = ">=3.11.2"
 pytest = ">=9.2.0"
 pytest-cov = ">=7.1.0"
 pytest-xdist = ">=3.6.0"
