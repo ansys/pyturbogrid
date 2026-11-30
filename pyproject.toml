@@ -17,9 +17,6 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Information Analysis",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
 ]
 
 packages = [{ include = "ansys", from = "src" }]
@@ -34,11 +31,11 @@ url = "https://pkgs.dev.azure.com/pyansys/_packaging/pyansys/pypi/simple/"
 priority = "supplemental"
 
 [tool.poetry.dependencies]
-python = ">=3.10,<4.0"
+python = ">=3.13,<4.0"
 matplotlib = ">=3.10.9"
 importlib-metadata = ">=9.0.1"
 Jinja2 = ">=3.1.2"
-ansys-turbogrid-api = ">=0.10.1"
+ansys-turbogrid-api = ">=0.11.0"
 # ansys-turbogrid-api = { path = "../ansys-api-turbogrid/", develop = true } # Uncomment this if you have access to a local repo
 pyyaml = "^6.0.2"
 deepdiff = "^9.1.0"
@@ -48,16 +45,16 @@ optional = true
 
 [tool.poetry.group.doc.dependencies]
 fabric = ">=3.2.3"
-ansys-sphinx-theme = ">=1.9.0"
+ansys-sphinx-theme = ">=1.12.1"
 autodocsumm = ">=0.2.15"
 ipyvtklink = ">=0.2.3"
 jupyter_sphinx = ">=0.5.3"
-jupytext = ">=1.19.6"
+jupytext = ">=1.19.7"
 nbconvert = ">=7.17.2"
 nbsphinx = ">=0.9.3"
 notebook = ">=7.6.5"
 numpydoc = ">=1.11.0"
-panel = ">=1.9.4"
+panel = ">=1.9.5"
 Sphinx = "==8.1.3"
 sphinx-autoapi = ">=3.9.0"
 sphinx-autodoc-typehints = ">=2.0.0"
