@@ -13,7 +13,7 @@ on:
 # Environment Variables
 env:
   ANSYSLMD_LICENSE_FILE: 1055@${{ secrets.LICENSE_SERVER }}
-  MAIN_PYTHON_VERSION: '3.10'
+  MAIN_PYTHON_VERSION: '3.13'
   LIBRARY_NAME: 'ansys-turbogrid-core' # The repo name
   LIBRARY_NAMESPACE: 'ansys.turbogrid.core'
   DOCUMENTATION_CNAME: 'turbogrid.docs.pyansys.com'
@@ -122,7 +122,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [windows-latest]
-        python-version: ['3.10', '3.11', '3.12', '3.13']
+        python-version: ['3.13', '3.14']
     steps:
       - uses: ansys/actions/build-wheelhouse@v11
         with:
@@ -140,7 +140,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest]
-        python-version: ['3.10', '3.11', '3.12', '3.13']
+        python-version: ['3.13', '3.14']
     steps:
       - uses: ansys/actions/build-wheelhouse@v11
         with:
