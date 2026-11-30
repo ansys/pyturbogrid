@@ -17,9 +17,6 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Information Analysis",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
 ]
 
 packages = [{ include = "ansys", from = "src" }]
@@ -34,7 +31,7 @@ url = "https://pkgs.dev.azure.com/pyansys/_packaging/pyansys/pypi/simple/"
 priority = "supplemental"
 
 [tool.poetry.dependencies]
-python = ">=3.10,<4.0"
+python = ">=3.13,<4.0"
 matplotlib = ">=3.10.9"
 importlib-metadata = ">=9.0.1"
 Jinja2 = ">=3.1.2"
