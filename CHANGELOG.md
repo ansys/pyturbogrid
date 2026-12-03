@@ -1,5 +1,36 @@
 # Changelog
 
+## [0.9.5](https://github.com/ansys/pyturbogrid/compare/v0.9.4...v0.9.5) (2026-12-03)
+
+
+### Bug Fixes
+
+* Pin private release to v10 ([63d6027](https://github.com/ansys/pyturbogrid/commit/63d602790dabd5d02ff4c56c5b128007755c1576))
+* Reinstate 312 and update lockfile ([b723577](https://github.com/ansys/pyturbogrid/commit/b723577bea326b815d0c4e6512afa83521e37fc1))
+
+
+### Build System
+
+* **deps:** Bump ansys-turbogrid-api from 0.11.0 to 0.11.1 in the internal group ([#485](https://github.com/ansys/pyturbogrid/issues/485)) ([059bf9b](https://github.com/ansys/pyturbogrid/commit/059bf9b0964e6fbf41a39e0e3cbae194379bbe3e))
+* **deps:** Bump importlib-metadata from 9.0.0 to 9.0.1 ([#452](https://github.com/ansys/pyturbogrid/issues/452)) ([6227caf](https://github.com/ansys/pyturbogrid/commit/6227cafdf8409cc2a33e388585f56d4b4c035eb0))
+* **deps:** Bump jupytext from 1.19.5 to 1.19.6 ([#462](https://github.com/ansys/pyturbogrid/issues/462)) ([ae0f276](https://github.com/ansys/pyturbogrid/commit/ae0f2763b12fae371b26fc4a5d2c8bc90ff70066))
+* **deps:** Bump jupytext from 1.19.6 to 1.19.7 in the external group ([#478](https://github.com/ansys/pyturbogrid/issues/478)) ([431fed2](https://github.com/ansys/pyturbogrid/commit/431fed2eae2f5ac9171246a4acab00730936ea2f))
+* **deps:** Bump nbconvert from 7.17.1 to 7.17.2 ([#463](https://github.com/ansys/pyturbogrid/issues/463)) ([d217a8a](https://github.com/ansys/pyturbogrid/commit/d217a8a1481f415aa9d0ffee50c1b1e455a69b6f))
+* **deps:** Bump notebook from 7.6.1 to 7.6.2 ([#444](https://github.com/ansys/pyturbogrid/issues/444)) ([a276720](https://github.com/ansys/pyturbogrid/commit/a27672089423e9e1c24fe22edaaf8a1c592f2562))
+* **deps:** Bump notebook from 7.6.2 to 7.6.3 ([#459](https://github.com/ansys/pyturbogrid/issues/459)) ([72d6854](https://github.com/ansys/pyturbogrid/commit/72d6854bb9e127c30217a6ba31f32cdd1486b225))
+* **deps:** Bump notebook from 7.6.3 to 7.6.4 ([#468](https://github.com/ansys/pyturbogrid/issues/468)) ([6e38db4](https://github.com/ansys/pyturbogrid/commit/6e38db4f56dc4715430fcfee68029db276cdf259))
+* **deps:** Bump notebook from 7.6.4 to 7.6.5 ([#473](https://github.com/ansys/pyturbogrid/issues/473)) ([1030600](https://github.com/ansys/pyturbogrid/commit/10306005fd708f8d0edf92f03a087e8179d515a0))
+* **deps:** Bump numpydoc from 1.10.0 to 1.11.0 ([#456](https://github.com/ansys/pyturbogrid/issues/456)) ([ad0908c](https://github.com/ansys/pyturbogrid/commit/ad0908c55acd6a9083017f4352372400cad85a3a))
+* **deps:** Bump panel from 1.9.3 to 1.9.4 ([#449](https://github.com/ansys/pyturbogrid/issues/449)) ([cba89a1](https://github.com/ansys/pyturbogrid/commit/cba89a12e4a9a09ec659de466c05b8d474a485f5))
+* **deps:** Bump panel from 1.9.4 to 1.9.5 ([#475](https://github.com/ansys/pyturbogrid/issues/475)) ([b298cfd](https://github.com/ansys/pyturbogrid/commit/b298cfd850a24200d88ab95f0f9c0372ae2ecf22))
+* **deps:** Bump pytest from 9.1.0 to 9.2.0 ([#465](https://github.com/ansys/pyturbogrid/issues/465)) ([bc692a9](https://github.com/ansys/pyturbogrid/commit/bc692a9988ca37fb1ead37b14ba2e62c47bd9c6f))
+* **deps:** Bump sphinx-autoapi from 3.7.0 to 3.8.1 ([#451](https://github.com/ansys/pyturbogrid/issues/451)) ([ed7c34e](https://github.com/ansys/pyturbogrid/commit/ed7c34e2c8f2831c8184e7eb85e6cfff33b353ef))
+* **deps:** Bump sphinx-autoapi from 3.8.1 to 3.9.0 ([#471](https://github.com/ansys/pyturbogrid/issues/471)) ([75b8736](https://github.com/ansys/pyturbogrid/commit/75b8736bca77d9ebaf5affe7503501f8073a0703))
+* **deps:** Bump sphinx-gallery from 0.21.0 to 0.22.0 ([#457](https://github.com/ansys/pyturbogrid/issues/457)) ([2c4cbd6](https://github.com/ansys/pyturbogrid/commit/2c4cbd694622c0959c4024fc9c142d1f08bf9af0))
+* **deps:** Bump sphinx-gallery from 0.22.0 to 0.22.1 ([#458](https://github.com/ansys/pyturbogrid/issues/458)) ([bcb3002](https://github.com/ansys/pyturbogrid/commit/bcb3002822ebc845fc0828eb3336fdfc8c7ec7f3))
+* **deps:** Bump the external group across 1 directory with 5 updates ([#480](https://github.com/ansys/pyturbogrid/issues/480)) ([5b44564](https://github.com/ansys/pyturbogrid/commit/5b445649fbf8e83126a5158460a5148d6244a7c3))
+* **deps:** Bump the internal group with 2 updates ([#479](https://github.com/ansys/pyturbogrid/issues/479)) ([7ffedc5](https://github.com/ansys/pyturbogrid/commit/7ffedc53441ad78d5fc877c5f50625b83ed54649))
+
 ## [0.9.4](https://github.com/ansys/pyturbogrid/compare/v0.9.3...v0.9.4) (2026-07-24)
 
 
