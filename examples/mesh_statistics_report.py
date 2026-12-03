@@ -1,5 +1,4 @@
-# Copyright (C) 2023 - 2026 ANSYS, Inc. and/or its affiliates.
-# SPDX-FileCopyrightText: 2023 ANSYS, Inc. All rights reserved
+# Copyright (C) 2023 - 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
 # SPDX-License-Identifier: MIT
 #
 #
@@ -35,6 +34,7 @@ example.
 this report in HTML format, starting from the ``report_template.html`` file.
 
 """
+
 #########################################################
 # Report for rotor37
 # ~~~~~~~~~~~~~~~~~~
