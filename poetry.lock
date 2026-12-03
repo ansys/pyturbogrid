@@ -124,6 +124,7 @@ files = [
 [package.dependencies]
 idna = ">=2.8"
 sniffio = ">=1.1"
+typing_extensions = {version = ">=4.5", markers = "python_version < \"3.13\""}
 
 [package.extras]
 trio = ["trio (>=0.31.0)"]
@@ -3829,6 +3830,7 @@ files = [
 
 [package.dependencies]
 numpy = ">=1.21.0"
+typing-extensions = {version = ">=4.4", markers = "python_version < \"3.13\""}
 
 [package.extras]
 all = ["pyvista-validation[scipy,vtk]"]
@@ -4078,6 +4080,7 @@ files = [
 [package.dependencies]
 attrs = ">=22.2.0"
 rpds-py = ">=0.7.0"
+typing-extensions = {version = ">=4.4.0", markers = "python_version < \"3.13\""}
 
 [[package]]
 name = "requests"
@@ -4405,28 +4408,28 @@ files = [
 
 [[package]]
 name = "sphinx"
-version = "9.2.0"
+version = "9.1.1"
 description = "Python documentation generator"
 optional = false
-python-versions = ">=3.13"
+python-versions = ">=3.12"
 groups = ["doc"]
 files = [
-    {file = "sphinx-9.2.0-py3-none-any.whl", hash = "sha256:4c3ec13b612712c0d3ce4cbdd9e3eb91e68577e07a8e31f32f21cf178453578c"},
-    {file = "sphinx-9.2.0.tar.gz", hash = "sha256:90470459f3cab15d9dfed146c71cf77694b0445df17b2e0e69059cb9f7fc9ee4"},
+    {file = "sphinx-9.1.1-py3-none-any.whl", hash = "sha256:f8b60013ce25017be41a509e5c2d265bc1918410061315c36b809c7f335646c0"},
+    {file = "sphinx-9.1.1.tar.gz", hash = "sha256:48b627f02908f22c601b3ba9c7b17265b4f315dd05c8bc64cd4da41183f44fbc"},
 ]
 
 [package.dependencies]
-alabaster = ">=1.0"
-babel = ">=2.18"
+alabaster = ">=0.7.14"
+babel = ">=2.13"
 colorama = {version = ">=0.4.6", markers = "sys_platform == \"win32\""}
-docutils = ">=0.21,<0.24"
+docutils = ">=0.21,<0.23"
 imagesize = ">=1.3"
 Jinja2 = ">=3.1"
-packaging = ">=25.0"
-Pygments = ">=2.19"
-requests = ">=2.32.5"
-roman-numerals = ">=3.0"
-snowballstemmer = ">=3.0.1"
+packaging = ">=23.0"
+Pygments = ">=2.17"
+requests = ">=2.30.0"
+roman-numerals = ">=1.0.0"
+snowballstemmer = ">=2.2"
 sphinxcontrib-applehelp = ">=1.0.7"
 sphinxcontrib-devhelp = ">=1.0.6"
 sphinxcontrib-htmlhelp = ">=2.0.6"
@@ -5094,5 +5097,5 @@ type = ["pytest-mypy"]
 
 [metadata]
 lock-version = "2.1"
-python-versions = ">=3.13,<4.0"
-content-hash = "07a73c2bc0d87e7b682e7c1860c705ab1cc0bc686d14e68d4d82f027f71ac688"
+python-versions = ">=3.12,<4.0"
+content-hash = "463fdd4ce3b16ea8f59e2eff12f2c241afbe379b997ceb20a21d1f5b0969c0a1"
