@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.7](https://github.com/ansys/pyturbogrid/compare/v0.9.6...v0.9.7) (2026-12-03)
+
+
+### Bug Fixes
+
+* Use private release to public repo ([#487](https://github.com/ansys/pyturbogrid/issues/487)) ([721159f](https://github.com/ansys/pyturbogrid/commit/721159f63c0766a3f02f80fe26ff14b2f4ba2173))
+
 ## [0.9.6](https://github.com/ansys/pyturbogrid/compare/v0.9.5...v0.9.6) (2026-12-03)
 
 
