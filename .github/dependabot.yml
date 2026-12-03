@@ -84,6 +84,8 @@ updates:
           - "*"
 
   - package-ecosystem: "github-actions"
+    cooldown:
+      default-days: 10 # Fallback cooldown if no specific rule applies
     target-branch: "main"
     directory: "/"
     schedule:
