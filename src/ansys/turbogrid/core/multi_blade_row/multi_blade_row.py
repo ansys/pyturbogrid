@@ -1,5 +1,4 @@
-# Copyright (C) 2023 - 2026 ANSYS, Inc. and/or its affiliates.
-# SPDX-FileCopyrightText: 2023 ANSYS, Inc. All rights reserved
+# Copyright (C) 2023 - 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
 # SPDX-License-Identifier: MIT
 #
 #
@@ -21,11 +20,6 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
-
-# A multi_blade_row (MBR) instance represents a single rotating machine.
-# MBR will spawn a single_blade_row (SBR) for each blade that is being considered.
-# MBR job dispatch has two concepts. Jobs may be dispatched to a single row,
-# or multiple rows in parallel.
 """Module for working on a multi blade row turbomachinery case using PyTurboGrid instances in parallel."""
 
 import atexit
