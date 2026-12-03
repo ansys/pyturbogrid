@@ -20,6 +20,7 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
+
 class INFParser:
     @staticmethod
     def get_inf_contents(filename: str) -> dict[str, any]:
