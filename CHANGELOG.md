@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.6](https://github.com/ansys/pyturbogrid/compare/v0.9.5...v0.9.6) (2026-12-03)
+
+
+### Bug Fixes
+
+* Add synopsys to codespell ([d8a7964](https://github.com/ansys/pyturbogrid/commit/d8a79648161c44ec00b399d8c3ea69eb1ad1338d))
+
 ## [0.9.5](https://github.com/ansys/pyturbogrid/compare/v0.9.4...v0.9.5) (2026-12-03)
 
 
