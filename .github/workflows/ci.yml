@@ -219,9 +219,10 @@ jobs:
           twine-token: ${{ secrets.PYANSYS_PYPI_PRIVATE_PAT }}
 
       - name: Release to the public PyPI repository
-        uses: ansys/actions/release-pypi-public@v11
+        uses: ansys/actions/release-pypi-private@a5c8d0d92928e144130a3c64aa7200b9547785de #  v11.1.3
         with:
           library-name: ${{ env.LIBRARY_NAME }}
+          index-name: "https://upload.pypi.org/legacy/"
           twine-username: "__token__"
           twine-token: ${{ secrets.PYPI_TOKEN }}
 
