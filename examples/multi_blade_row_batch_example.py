@@ -1,7 +1,4 @@
-# Copyright (C) 2023 - 2026 ANSYS, Inc. and/or its affiliates.
-# Copyright (C) 2024 Concepts NREC, LLC.
-# SPDX-FileCopyrightText: 2024 ANSYS, Inc. All rights reserved
-# SPDX-FileCopyrightText: 2024 Concepts NREC, LLC All rights reserved
+# Copyright (C) 2023 - 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
 # SPDX-License-Identifier: MIT
 #
 #
@@ -54,7 +51,7 @@ if __name__ == "__main__":
 
     # NDF file for this example.
     # Credits for the design go to: https://www.conceptsnrec.com/home
-    # © Copyright 2024 Concepts NREC
+    # © Copyright 2024 -  Concepts NREC
     ndf_file_name = "AxialFanMultiRow.ndf"
 
     # Build the path to the test data folder

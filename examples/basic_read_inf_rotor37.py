@@ -1,5 +1,4 @@
-# Copyright (C) 2023 - 2026 ANSYS, Inc. and/or its affiliates.
-# SPDX-FileCopyrightText: 2023 ANSYS, Inc. All rights reserved
+# Copyright (C) 2023 - 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
 # SPDX-License-Identifier: MIT
 #
 #
@@ -30,6 +29,7 @@ This basic example shows how to launch PyTurboGrid, load a blade model
 by reading an INF file, and generate a mesh.
 
 """
+
 #########################################################
 # Model overview
 # ~~~~~~~~~~~~~~
