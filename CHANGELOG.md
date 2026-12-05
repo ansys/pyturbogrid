@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.8](https://github.com/ansys/pyturbogrid/compare/v0.9.7...v0.9.8) (2026-12-05)
+
+
+### Build System
+
+* **deps:** Bump sphinx-autodoc-typehints from 3.17.4 to 3.17.5 in the external group ([#492](https://github.com/ansys/pyturbogrid/issues/492)) ([d2e363e](https://github.com/ansys/pyturbogrid/commit/d2e363e183341a1725b79834b9a2540b5fcd766f))
+
 ## [0.9.7](https://github.com/ansys/pyturbogrid/compare/v0.9.6...v0.9.7) (2026-12-03)
 
 
