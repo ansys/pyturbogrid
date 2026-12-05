@@ -57,7 +57,7 @@ numpydoc = ">=1.11.0"
 panel = ">=1.10.0"
 Sphinx = "==9.1.1"
 sphinx-autoapi = ">=3.9.0"
-sphinx-autodoc-typehints = ">=3.17.4"
+sphinx-autodoc-typehints = ">=3.17.5"
 sphinx-copybutton = ">=0.5.2"
 sphinx-gallery = ">=0.22.1"
 
