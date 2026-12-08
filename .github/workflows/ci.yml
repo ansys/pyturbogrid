@@ -17,7 +17,7 @@ env:
   POETRY_HTTP_BASIC_PYANSYS_PRIVATE_PYPI_USERNAME: "PAT"
   POETRY_HTTP_BASIC_PYANSYS_PRIVATE_PYPI_PASSWORD: ${{ secrets.PYANSYS_PYPI_PRIVATE_PAT }}
   PIP_EXTRA_INDEX_URL: "https://${{ secrets.PYANSYS_PYPI_PRIVATE_PAT }}@pkgs.dev.azure.com/pyansys/_packaging/pyansys/pypi/simple"
-  TURBOGRID_IMAGE: ghcr.io/snps-ansys-internal/ansys-api-turbogrid@sha256:7c0d4ac095861b22f2f0e7a67ebe43724a40ca3e4cdf68ed00e6706332f1c80a
+  TURBOGRID_IMAGE: ghcr.io/ansys/ansys-api-turbogrid/ansys-api-turbogrid@sha256:7c0d4ac095861b22f2f0e7a67ebe43724a40ca3e4cdf68ed00e6706332f1c80a
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -64,23 +64,25 @@ jobs:
       MPLBACKEND: Agg
     permissions:
       contents: read
+      packages: read
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - name: Pull private TurboGrid runtime
+      - name: Pull TurboGrid runtime
         env:
-          GHCR_TOKEN: ${{ secrets.GHCR_PAT }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHCR_USERNAME: ${{ github.actor }}
         run: |
           if [ -z "$GHCR_TOKEN" ] || [ -z "$ANSYSLMD_LICENSE_FILE" ]; then
-            echo "::error::GHCR_PAT and LICENSE_SERVER repository secrets are required."
+            echo "::error::GITHUB_TOKEN and LICENSE_SERVER are required."
             exit 1
           fi
           umask 077
           export DOCKER_CONFIG="$RUNNER_TEMP/pytg-docs-docker-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           printf 'DOCKER_CONFIG=%s\n' "$DOCKER_CONFIG" >> "$GITHUB_ENV"
           mkdir -p "$DOCKER_CONFIG"
-          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username cohena_snps --password-stdin
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GHCR_USERNAME" --password-stdin
           docker pull "$TURBOGRID_IMAGE"
           printf 'PYTURBOGRID_DOC_IMAGE=%s\n' "$TURBOGRID_IMAGE" >> "$GITHUB_ENV"
       - name: Temporarily pin pipx
@@ -146,6 +148,7 @@ jobs:
         shell: bash
     permissions:
       contents: read
+      packages: read
     env:
       MPLBACKEND: Agg
       PYTURBOGRID_CI_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}-tests
@@ -160,19 +163,20 @@ jobs:
         run: |
           python -m pip install poetry
           poetry install --with test
-      - name: Pull private TurboGrid runtime
+      - name: Pull TurboGrid runtime
         env:
-          GHCR_TOKEN: ${{ secrets.GHCR_PAT }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHCR_USERNAME: ${{ github.actor }}
         run: |
           if [ -z "$GHCR_TOKEN" ]; then
-            echo "::error::The GHCR_PAT repository secret is required."
+            echo "::error::GITHUB_TOKEN is required."
             exit 1
           fi
           umask 077
           export DOCKER_CONFIG="$RUNNER_TEMP/pytg-tests-docker-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           printf 'DOCKER_CONFIG=%s\n' "$DOCKER_CONFIG" >> "$GITHUB_ENV"
           mkdir -p "$DOCKER_CONFIG"
-          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username cohena_snps --password-stdin
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GHCR_USERNAME" --password-stdin
           docker pull "$TURBOGRID_IMAGE"
       - name: Run parallel non-CAD tests
         env:

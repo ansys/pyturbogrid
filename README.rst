@@ -130,17 +130,21 @@ variable to ``/usr/ansys_inc/v232``.
 Containerized CI testing
 ------------------------
 
-CI runs host-side pytest against the same digest-pinned release-272 image as
-API TurboGrid. Each engine session uses a fresh non-root, one-CPU container
+CI runs host-side pytest against an internal Ansys GHCR copy of the same
+digest-pinned release-272 image as API TurboGrid. Each engine session uses a
+fresh non-root, one-CPU container
 with its control port published only on host loopback. Worker selection reserves
 host memory, budgets 4 GiB per worker, and is capped at 20. This budget does not
 impose a hard container memory limit.
 
-Configure ``GHCR_PAT`` for ``cohena_snps`` with access to the private API
-TurboGrid image, ``LICENSE_SERVER`` containing the complete
-``ANSYSLMD_LICENSE_FILE`` value, and ``PYANSYS_PYPI_PRIVATE_PAT`` for the private
-Python feed. The Linux runner requires Docker and network access to GHCR, the
-Python feed, and the license server. Secret-backed jobs do not run on fork PRs.
+CI authenticates to GHCR with ``github.actor`` and ``GITHUB_TOKEN``, with
+``packages: read`` permission. Keep the image package internal or private, not
+public, and grant ``ansys/pyturbogrid`` read access in the package's Manage
+Actions access settings.
+Configure ``LICENSE_SERVER`` containing the complete ``ANSYSLMD_LICENSE_FILE``
+value and ``PYANSYS_PYPI_PRIVATE_PAT`` for the private Python feed.
+The Linux runner requires Docker and network access to GHCR, the Python feed,
+and the license server. Secret-backed jobs do not run on fork PRs.
 
 After authenticating to GHCR and pulling the image specified in
 ``.github/workflows/ci.yml``, run:
