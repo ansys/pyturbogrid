@@ -94,14 +94,14 @@ changelog = ["PyYAML (>=6.0.3)", "sphinx-design (>=0.6.0)"]
 
 [[package]]
 name = "ansys-turbogrid-api"
-version = "0.11.1"
+version = "0.12.0"
 description = "A python wrapper for Ansys TurboGrid Service"
 optional = false
 python-versions = "<4.0,>=3.12"
 groups = ["main"]
 files = [
-    {file = "ansys_turbogrid_api-0.11.1-py3-none-any.whl", hash = "sha256:596ae9c8d2255171cc9084300aaf138399293b15e3796415a6a82645c054eb34"},
-    {file = "ansys_turbogrid_api-0.11.1.tar.gz", hash = "sha256:324f8ba5cafd6f33dc9df98cadd899d9b7597886766d2e7f3516102c10578b34"},
+    {file = "ansys_turbogrid_api-0.12.0-py3-none-any.whl", hash = "sha256:eaf1f5c50e4791a52e35d2314df8b3da919febdfdd29961104e6fa238516b711"},
+    {file = "ansys_turbogrid_api-0.12.0.tar.gz", hash = "sha256:9d51405f35c3d8c7c9cb26fa6e0f73ca604f35e043ed857c3c53e538a237ae35"},
 ]
 
 [package.dependencies]
@@ -2193,14 +2193,14 @@ files = [
 
 [[package]]
 name = "jupytext"
-version = "1.19.7"
+version = "1.19.8"
 description = "Jupyter notebooks as Markdown documents, Julia, Python or R scripts"
 optional = false
 python-versions = ">=3.9"
 groups = ["doc"]
 files = [
-    {file = "jupytext-1.19.7-py3-none-any.whl", hash = "sha256:bbd4724f403841b4f3c439b64fcfb0a674b874e0e0ae02f2a23b7ba77382ada2"},
-    {file = "jupytext-1.19.7.tar.gz", hash = "sha256:5d440c437d7784edee1b2ff3a652420164c30f110cd8441189dfc2df766fde68"},
+    {file = "jupytext-1.19.8-py3-none-any.whl", hash = "sha256:b79a6d27cb865a10a8301745cd8bafe97efd8f7e2bd06f05598ec10d805ab13b"},
+    {file = "jupytext-1.19.8.tar.gz", hash = "sha256:ba399ad73f3e25800852c58c70abebf97f1ff3d737a7a967e52724ca2fc73716"},
 ]
 
 [package.dependencies]
@@ -5098,4 +5098,4 @@ type = ["pytest-mypy"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.12,<4.0"
-content-hash = "c71db5ef1f17627ea58478ee50d9880a29832f446243d7f211f20ccdbe1c93f6"
+content-hash = "d948912658196094b04451b1d46edcb51b4c6c2bd5e6924b6c99c4b25bc549aa"
