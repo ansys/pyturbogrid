@@ -94,14 +94,14 @@ changelog = ["PyYAML (>=6.0.3)", "sphinx-design (>=0.6.0)"]
 
 [[package]]
 name = "ansys-turbogrid-api"
-version = "0.11.1"
+version = "0.12.0"
 description = "A python wrapper for Ansys TurboGrid Service"
 optional = false
 python-versions = "<4.0,>=3.12"
 groups = ["main"]
 files = [
-    {file = "ansys_turbogrid_api-0.11.1-py3-none-any.whl", hash = "sha256:596ae9c8d2255171cc9084300aaf138399293b15e3796415a6a82645c054eb34"},
-    {file = "ansys_turbogrid_api-0.11.1.tar.gz", hash = "sha256:324f8ba5cafd6f33dc9df98cadd899d9b7597886766d2e7f3516102c10578b34"},
+    {file = "ansys_turbogrid_api-0.12.0-py3-none-any.whl", hash = "sha256:eaf1f5c50e4791a52e35d2314df8b3da919febdfdd29961104e6fa238516b711"},
+    {file = "ansys_turbogrid_api-0.12.0.tar.gz", hash = "sha256:9d51405f35c3d8c7c9cb26fa6e0f73ca604f35e043ed857c3c53e538a237ae35"},
 ]
 
 [package.dependencies]
@@ -5098,4 +5098,4 @@ type = ["pytest-mypy"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.12,<4.0"
-content-hash = "ffaca8593d930ae0c2f8b9b5f25d2ed778d0591020d2ca6a09bbcafe8c4f45d9"
+content-hash = "d948912658196094b04451b1d46edcb51b4c6c2bd5e6924b6c99c4b25bc549aa"
