@@ -127,6 +127,55 @@ variable. For example, if you install Ansys 2023 R2 in the default
 directory, you must manually set the ``AWP_ROOT232`` environment
 variable to ``/usr/ansys_inc/v232``.
 
+Containerized CI testing
+------------------------
+
+CI runs host-side pytest against the same digest-pinned release-272 image as
+API TurboGrid. Each engine session uses a fresh non-root, one-CPU container
+with its control port published only on host loopback. Worker selection reserves
+host memory, budgets 4 GiB per worker, and is capped at 20. This budget does not
+impose a hard container memory limit.
+
+Configure ``GHCR_PAT`` for ``cohena_snps`` with access to the private API
+TurboGrid image, ``LICENSE_SERVER`` containing the complete
+``ANSYSLMD_LICENSE_FILE`` value, and ``PYANSYS_PYPI_PRIVATE_PAT`` for the private
+Python feed. The Linux runner requires Docker and network access to GHCR, the
+Python feed, and the license server. Secret-backed jobs do not run on fork PRs.
+
+After authenticating to GHCR and pulling the image specified in
+``.github/workflows/ci.yml``, run:
+
+.. code:: bash
+
+    poetry install --with test
+    poetry run python -u -m pytest -vv -n auto --maxprocesses=20 -m "not cad" \
+        --execution_mode=CONTAINERIZED --container_runtime=docker \
+        --image_name="$TURBOGRID_IMAGE" --container_logs_dir=container-logs \
+        --junitxml=container-tests.xml
+
+Supply ``ANSYSLMD_LICENSE_FILE`` through the environment, not the command line.
+Windows validation can use ``--container_runtime=wslc``. Input files are copied
+into native container storage; no SSH server or ``CONTAINER_ACCESS_KEY`` is
+needed. Client output directories are isolated per worker. CI uploads JUnit
+results and engine logs and cleans up containers belonging to that job.
+Container networks must be trusted; the relay is not a production gateway.
+
+The four CAD/multi-blade-row integration tests are marked ``cad`` and excluded
+from container CI. Mocked multi-blade-row tests still run. Standalone CAD tests
+remain available with a local installation. The public launchers are unchanged.
+The old release-252/SSH CI jobs and tox test environments have been removed;
+use pytest directly for development tests.
+
+Documentation uses the same runtime for the two non-CAD Rotor37 examples,
+``basic_read_inf_rotor37.py`` and ``mesh_statistics_report.py``. Other examples
+are rendered but not executed by container CI. Set ``PYTURBOGRID_DOC_IMAGE``
+and ``ANSYSLMD_LICENSE_FILE`` to enable this mode for a local Sphinx build;
+``PYTURBOGRID_DOC_RUNTIME=wslc`` selects WSLc instead of Docker.
+
+Jobs using shared actions that install pipx temporarily constrain it to
+``1.19.2``. Remove the workaround after the shared-runner path issue is fixed
+so pipx security updates resume.
+
 License and acknowledgments
 ---------------------------
 
