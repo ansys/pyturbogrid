@@ -26,7 +26,7 @@ concurrency:
 jobs:
   code-style:
     name: "Code Style Checks"
-    runs-on: ansys-ubuntu-24-rss
+    runs-on: ubuntu-latest
     steps:
       # Remove temporary pipx pins after the shared-runner path issue is fixed.
       - name: Temporarily pin pipx
@@ -41,7 +41,7 @@ jobs:
 
   docs-style:
     name: "Documentation Style Checks"
-    runs-on: ansys-ubuntu-24-rss
+    runs-on: ubuntu-latest
     steps:
       - name: Ansys documentation style checks
         uses: ansys/actions/doc-style@v11
@@ -51,7 +51,7 @@ jobs:
   docs-build:
     name: "Build documentation"
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ansys-ubuntu-24-rss
+    runs-on: ubuntu-latest
     needs: [code-style, docs-style]
     timeout-minutes: 45
     defaults:
@@ -119,7 +119,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ansys-ubuntu-24-rss, ansys-windows-2025-rss]
+        os: [ubuntu-latest, windows-latest]
         python-version: ['3.13', '3.14']
     steps:
       - name: Temporarily pin pipx
@@ -138,7 +138,7 @@ jobs:
   container-tests:
     name: Parallel non-CAD TurboGrid tests
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ansys-ubuntu-24-rss
+    runs-on: ubuntu-latest
     needs: [code-style]
     timeout-minutes: 30
     defaults:
