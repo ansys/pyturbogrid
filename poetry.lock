@@ -2193,14 +2193,14 @@ files = [
 
 [[package]]
 name = "jupytext"
-version = "1.19.7"
+version = "1.19.8"
 description = "Jupyter notebooks as Markdown documents, Julia, Python or R scripts"
 optional = false
 python-versions = ">=3.9"
 groups = ["doc"]
 files = [
-    {file = "jupytext-1.19.7-py3-none-any.whl", hash = "sha256:bbd4724f403841b4f3c439b64fcfb0a674b874e0e0ae02f2a23b7ba77382ada2"},
-    {file = "jupytext-1.19.7.tar.gz", hash = "sha256:5d440c437d7784edee1b2ff3a652420164c30f110cd8441189dfc2df766fde68"},
+    {file = "jupytext-1.19.8-py3-none-any.whl", hash = "sha256:b79a6d27cb865a10a8301745cd8bafe97efd8f7e2bd06f05598ec10d805ab13b"},
+    {file = "jupytext-1.19.8.tar.gz", hash = "sha256:ba399ad73f3e25800852c58c70abebf97f1ff3d737a7a967e52724ca2fc73716"},
 ]
 
 [package.dependencies]
@@ -5098,4 +5098,4 @@ type = ["pytest-mypy"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.12,<4.0"
-content-hash = "c71db5ef1f17627ea58478ee50d9880a29832f446243d7f211f20ccdbe1c93f6"
+content-hash = "ffaca8593d930ae0c2f8b9b5f25d2ed778d0591020d2ca6a09bbcafe8c4f45d9"
