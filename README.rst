@@ -140,22 +140,20 @@ with a maximum of 20 workers. CI logs total and available RAM and the available
 CPU count before pytest. This budget does not impose a hard container memory
 limit.
 
-CI temporarily runs the complete non-CAD suite serially (``-n 0``) to diagnose
-stalls. It shows fixture progress and live Python output. If a test (including
-setup and teardown) exceeds 60 seconds, pytest dumps Python thread stacks and
-exits with a failure so live container diagnostics can run. This diagnostic
-exit bypasses fixture teardown, so JUnit output may be incomplete. The test
-step also has a 20-minute timeout within the 30-minute job, leaving time to
-capture live container state and engine logs before cleanup and artifact
-upload. Automatic worker selection and its 20-worker cap remain available for
-local parallel runs.
+CI runs the complete non-CAD suite in parallel (``-n auto --maxprocesses=20``).
+If a test (including setup and teardown) exceeds 60 seconds, pytest dumps
+Python thread stacks without terminating the test. The test step has a
+20-minute timeout within the 30-minute job, leaving time to capture live
+container state and engine logs before cleanup and artifact upload.
 
 CI authenticates to GHCR with ``github.actor`` and ``GITHUB_TOKEN``, with
 ``packages: read`` permission. Keep the image package internal or private, not
 public, and grant ``ansys/pyturbogrid`` read access in the package's Manage
 Actions access settings.
-Configure ``LICENSE_SERVER`` containing the complete ``ANSYSLMD_LICENSE_FILE``
-value and ``PYANSYS_PYPI_PRIVATE_PAT`` for the private Python feed.
+Configure ``LICENSE_SERVER`` with the license server hostname or IP address,
+without a port prefix; CI prepends ``1055@`` to construct
+``ANSYSLMD_LICENSE_FILE``. Configure ``PYANSYS_PYPI_PRIVATE_PAT`` for the
+private Python feed.
 The Linux runner requires Docker and network access to GHCR, the Python feed,
 and the license server. Secret-backed jobs do not run on fork PRs.
 
@@ -170,7 +168,8 @@ After authenticating to GHCR and pulling the image specified in
         --image_name="$TURBOGRID_IMAGE" --container_logs_dir=container-logs \
         --junitxml=container-tests.xml
 
-Supply ``ANSYSLMD_LICENSE_FILE`` through the environment, not the command line.
+For local runs, supply the complete ``ANSYSLMD_LICENSE_FILE`` value (for example,
+``1055@license-host``) through the environment, not the command line.
 Windows validation can use ``--container_runtime=wslc``. Input files are copied
 into native container storage; no SSH server or ``CONTAINER_ACCESS_KEY`` is
 needed. Client output directories are isolated per worker. CI uploads JUnit
