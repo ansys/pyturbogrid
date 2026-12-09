@@ -136,9 +136,16 @@ fresh non-root, one-CPU container
 with its control port published only on host loopback. Worker selection reserves
 at least 2 GiB or 25% of available host RAM, whichever is larger, budgets 2 GiB
 per worker, and limits workers to the available CPU count and memory budget,
-with no fixed worker cap. CI logs total and available RAM and the available
+with a maximum of 20 workers. CI logs total and available RAM and the available
 CPU count before pytest. This budget does not impose a hard container memory
 limit.
+
+CI temporarily runs the complete non-CAD suite serially (``-n 0``) to diagnose
+stalls. It shows fixture progress and live Python output, and dumps Python
+thread stacks after 60 seconds in a test phase. The test step has a 20-minute
+timeout within the 30-minute job, leaving time to capture live container state
+and engine logs before cleanup and artifact upload. Automatic worker selection
+and its 20-worker cap remain available for local parallel runs.
 
 CI authenticates to GHCR with ``github.actor`` and ``GITHUB_TOKEN``, with
 ``packages: read`` permission. Keep the image package internal or private, not
@@ -155,7 +162,7 @@ After authenticating to GHCR and pulling the image specified in
 .. code:: bash
 
     poetry install --with test
-    poetry run python -u -m pytest -vv -n auto -m "not cad" \
+    poetry run python -u -m pytest -vv -n auto --maxprocesses=20 -m "not cad" \
         --execution_mode=CONTAINERIZED --container_runtime=docker \
         --image_name="$TURBOGRID_IMAGE" --container_logs_dir=container-logs \
         --junitxml=container-tests.xml

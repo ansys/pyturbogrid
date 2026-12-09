@@ -11,13 +11,13 @@ from ci.container_tcp_relay import relay
 import pytest
 
 
-def test_auto_workers_respect_cpu_memory_and_headroom(monkeypatch):
+def test_auto_workers_cap_at_twenty_and_respect_memory(monkeypatch):
     monkeypatch.setattr(
         container_runtime.os, "sched_getaffinity", lambda _: set(range(248)), raising=False
     )
     monkeypatch.setattr(container_runtime, "available_memory_bytes", lambda: 1024**4)
-    assert container_runtime.auto_worker_count(2) == 248
-    assert container_runtime.auto_worker_count(4) == 192
+    assert container_runtime.auto_worker_count(2) == 20
+    assert container_runtime.auto_worker_count(4) == 20
     monkeypatch.setattr(container_runtime, "available_memory_bytes", lambda: 16 * 1024**3)
     assert container_runtime.auto_worker_count(4) == 3
     monkeypatch.setattr(container_runtime, "available_memory_bytes", lambda: 2 * 1024**3)
