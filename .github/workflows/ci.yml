@@ -192,9 +192,9 @@ jobs:
           grep -E '^Mem(Total|Available):' /proc/meminfo
           printf 'Available CPUs: '
           nproc
-          echo "Workers: serial diagnostic run; Python stack dump after 60 seconds per test phase"
+          echo "Workers: serial diagnostic run; Python stack dump and process exit after 60 seconds per test"
           poetry run python -u -m pytest -vv -s -n 0 --setup-show \
-            -o faulthandler_timeout=60 -m "not cad" \
+            -o faulthandler_timeout=60 -o faulthandler_exit_on_timeout=true -m "not cad" \
             --execution_mode=CONTAINERIZED --container_runtime=docker \
             --image_name="$TURBOGRID_IMAGE" --container_logs_dir=container-logs \
             --junitxml=container-tests.xml

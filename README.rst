@@ -141,11 +141,14 @@ CPU count before pytest. This budget does not impose a hard container memory
 limit.
 
 CI temporarily runs the complete non-CAD suite serially (``-n 0``) to diagnose
-stalls. It shows fixture progress and live Python output, and dumps Python
-thread stacks after 60 seconds in a test phase. The test step has a 20-minute
-timeout within the 30-minute job, leaving time to capture live container state
-and engine logs before cleanup and artifact upload. Automatic worker selection
-and its 20-worker cap remain available for local parallel runs.
+stalls. It shows fixture progress and live Python output. If a test (including
+setup and teardown) exceeds 60 seconds, pytest dumps Python thread stacks and
+exits with a failure so live container diagnostics can run. This diagnostic
+exit bypasses fixture teardown, so JUnit output may be incomplete. The test
+step also has a 20-minute timeout within the 30-minute job, leaving time to
+capture live container state and engine logs before cleanup and artifact
+upload. Automatic worker selection and its 20-worker cap remain available for
+local parallel runs.
 
 CI authenticates to GHCR with ``github.actor`` and ``GITHUB_TOKEN``, with
 ``packages: read`` permission. Keep the image package internal or private, not
