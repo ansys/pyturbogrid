@@ -186,7 +186,13 @@ jobs:
             echo "::error::The LICENSE_SERVER repository secret is required."
             exit 1
           fi
-          poetry run python -u -m pytest -vv -n auto --maxprocesses=20 -m "not cad" \
+          echo "Runner memory:"
+          free -h
+          grep -E '^Mem(Total|Available):' /proc/meminfo
+          printf 'Available CPUs: '
+          nproc
+          echo "Workers: auto, no explicit cap; 2 GiB per worker; host reserve: max(2 GiB, 25% of available RAM)"
+          poetry run python -u -m pytest -vv -n auto -m "not cad" \
             --execution_mode=CONTAINERIZED --container_runtime=docker \
             --image_name="$TURBOGRID_IMAGE" --container_logs_dir=container-logs \
             --junitxml=container-tests.xml

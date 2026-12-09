@@ -134,8 +134,11 @@ CI runs host-side pytest against an internal Ansys GHCR copy of the same
 digest-pinned release-272 image as API TurboGrid. Each engine session uses a
 fresh non-root, one-CPU container
 with its control port published only on host loopback. Worker selection reserves
-host memory, budgets 4 GiB per worker, and is capped at 20. This budget does not
-impose a hard container memory limit.
+at least 2 GiB or 25% of available host RAM, whichever is larger, budgets 2 GiB
+per worker, and limits workers to the available CPU count and memory budget,
+with no fixed worker cap. CI logs total and available RAM and the available
+CPU count before pytest. This budget does not impose a hard container memory
+limit.
 
 CI authenticates to GHCR with ``github.actor`` and ``GITHUB_TOKEN``, with
 ``packages: read`` permission. Keep the image package internal or private, not
@@ -152,7 +155,7 @@ After authenticating to GHCR and pulling the image specified in
 .. code:: bash
 
     poetry install --with test
-    poetry run python -u -m pytest -vv -n auto --maxprocesses=20 -m "not cad" \
+    poetry run python -u -m pytest -vv -n auto -m "not cad" \
         --execution_mode=CONTAINERIZED --container_runtime=docker \
         --image_name="$TURBOGRID_IMAGE" --container_logs_dir=container-logs \
         --junitxml=container-tests.xml

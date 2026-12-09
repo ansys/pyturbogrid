@@ -35,7 +35,7 @@ def pytest_addoption(parser):
     parser.addoption("--container_runtime", choices=("docker", "wslc"), default="docker")
     parser.addoption("--image_name")
     parser.addoption("--container_timeout", type=float, default=120)
-    parser.addoption("--container_memory_budget", type=float, default=4)
+    parser.addoption("--container_memory_budget", type=float, default=2)
     parser.addoption("--container_logs_dir", type=Path, default=Path("container-logs"))
     parser.addoption("--local_cfxtg_path")
     parser.addoption(

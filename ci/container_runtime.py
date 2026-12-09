@@ -63,7 +63,7 @@ def auto_worker_count(memory_budget_gib: float) -> int:
     workers = (available - reserve) // math.ceil(memory_budget_gib * 1024**3)
     if workers < 1:
         raise ValueError("Insufficient available memory for one test container")
-    return min(20, cpus, workers)
+    return min(cpus, workers)
 
 
 class TurboGridContainer:
