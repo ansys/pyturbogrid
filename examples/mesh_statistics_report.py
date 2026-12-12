@@ -182,10 +182,11 @@ turbogrid.quit()
 # The python command below assumes that the example is being executed by running
 # the mesh_statistics_report.py script non-interactively and that the
 # ``report_template.html`` file is located in the same directory as the script.
-# Otherwise, ``ospath.dirname(__file__)`` must be replaced with the name of the
-# folder that contains the ``report_template.html`` file.
+# Sphinx-Gallery does not define ``__file__`` and executes in the example's
+# directory, so use the current directory in that case.
 
-environment = Environment(loader=FileSystemLoader(ospath.dirname(__file__)))
+template_dir = ospath.dirname(__file__) if "__file__" in globals() else ospath.curdir
+environment = Environment(loader=FileSystemLoader(template_dir))
 html_template = environment.get_template("report_template.html")
 html_context = {
     "case_info": case_info,

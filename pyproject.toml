@@ -106,3 +106,5 @@ disable_warnings = ["module-not-measured", "no-data-collected"]
 minversion = "7.1"
 addopts = "-ra --cov=ansys.turbogrid.core --cov-report html:.cov/html --cov-report xml:.cov/xml --cov-report term -vv"
 testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["cad: Standalone CAD/multi-blade-row integration tests excluded from container CI"]

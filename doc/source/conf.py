@@ -2,6 +2,8 @@
 from datetime import datetime
 import logging
 import os
+from pathlib import Path
+import sys
 
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
@@ -56,6 +58,12 @@ sphinx_gallery_conf = {
     "within_subsection_order": FileNameSortKey,
     "remove_config_comments": True,
 }
+if os.environ.get("PYTURBOGRID_DOC_IMAGE"):
+    sphinx_gallery_conf.update(
+        filename_pattern=r"(basic_read_inf_rotor37|mesh_statistics_report)\.py$",
+        abort_on_example_error=True,
+        run_stale_examples=True,
+    )
 # config.cache: sphinx_gallery_conf having FileNameSortKey as part of it makes a warning that
 # a cache can't happen. This doesn't bother us because we don't rely on it.
 # for huge projects, this can be the equivalent of clean building every time.
@@ -118,3 +126,11 @@ autodoc_default_options = {
 linkcheck_ignore = ["https://github.com/ansys/pyturbogrid/issues", r"https://www.ansys.com/.*"]
 
 linkcheck_report_timeouts_as_broken = True
+
+
+def setup(app):
+    if os.environ.get("PYTURBOGRID_DOC_IMAGE"):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from ci.documentation import setup_container_examples
+
+        setup_container_examples(app)
