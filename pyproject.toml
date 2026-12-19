@@ -38,7 +38,7 @@ Jinja2 = ">=3.1.2"
 ansys-turbogrid-api = ">=0.12.0"
 # ansys-turbogrid-api = { path = "../ansys-api-turbogrid/", develop = true } # Uncomment this if you have access to a local repo
 pyyaml = "^6.0.2"
-deepdiff = "^9.1.0"
+deepdiff = "^9.2.1"
 
 [tool.poetry.group.doc]
 optional = true
@@ -57,7 +57,7 @@ numpydoc = ">=1.11.0"
 panel = ">=1.10.0"
 Sphinx = "==9.1.1"
 sphinx-autoapi = ">=3.9.0"
-sphinx-autodoc-typehints = ">=3.17.5"
+sphinx-autodoc-typehints = ">=3.17.6"
 sphinx-copybutton = ">=0.5.2"
 sphinx-gallery = ">=0.22.1"
 
