@@ -37,7 +37,7 @@ importlib-metadata = ">=10.2.0"
 Jinja2 = ">=3.1.2"
 ansys-turbogrid-api = ">=0.12.0"
 # ansys-turbogrid-api = { path = "../ansys-api-turbogrid/", develop = true } # Uncomment this if you have access to a local repo
-pyyaml = "^6.0.2"
+pyyaml = "^6.0.4"
 deepdiff = "^9.2.1"
 
 [tool.poetry.group.doc]
