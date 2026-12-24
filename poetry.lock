@@ -3149,14 +3149,14 @@ files = [
 
 [[package]]
 name = "panel"
-version = "1.10.0"
+version = "1.10.1"
 description = "The powerful data exploration & web app framework for Python."
 optional = false
 python-versions = ">=3.12"
 groups = ["doc"]
 files = [
-    {file = "panel-1.10.0-py3-none-any.whl", hash = "sha256:15c9f2bb58567a9e36a22396cb38776df77eb0cc52cd9a99cebb78424b0363c0"},
-    {file = "panel-1.10.0.tar.gz", hash = "sha256:ed4edce651ff08377e7927f53eccc425123a79db49afac0a7cae61436de61494"},
+    {file = "panel-1.10.1-py3-none-any.whl", hash = "sha256:90f89c06119cb2be7cc40e35a4f8d4a602213f7b58efc0777e3806e48c4e891f"},
+    {file = "panel-1.10.1.tar.gz", hash = "sha256:37e62fefcc8e299016cdfa58df3b90784bc56e4ad9ca1a00c1908a44c177398a"},
 ]
 
 [package.dependencies]
@@ -3169,7 +3169,7 @@ narwhals = ">=2"
 nh3 = "*"
 packaging = "*"
 pandas = ">=1.2"
-panel-material-ui = ">=0.16.6,<0.17"
+panel-material-ui = ">=0.16.6,<0.17.0a0"
 param = ">=2.1.0,<3.0"
 pyviz-comms = ">=2.0.0"
 requests = "*"
@@ -4515,14 +4515,14 @@ sphinx = ">=7.4.0"
 
 [[package]]
 name = "sphinx-autodoc-typehints"
-version = "3.17.6"
+version = "3.17.7"
 description = "Render Python type hints in Sphinx autodoc documentation"
 optional = false
 python-versions = ">=3.12"
 groups = ["doc"]
 files = [
-    {file = "sphinx_autodoc_typehints-3.17.6-py3-none-any.whl", hash = "sha256:0242291ff90300ca43748ae3f61ae34a39b23ae0f1d43e500621802cde6502b8"},
-    {file = "sphinx_autodoc_typehints-3.17.6.tar.gz", hash = "sha256:d5b8dace7d1b8688869033ab7d5307139b3f02e67d40446e2bafd707a08dad68"},
+    {file = "sphinx_autodoc_typehints-3.17.7-py3-none-any.whl", hash = "sha256:ed74adcd3f54f6c9530a7ffebe52c6c771c1371248641208b3d69fe4e88ff3bb"},
+    {file = "sphinx_autodoc_typehints-3.17.7.tar.gz", hash = "sha256:7796aec473aafac09d37158586fe96092ac50c4c66b427b24b7101343ce084bd"},
 ]
 
 [package.dependencies]
@@ -5155,4 +5155,4 @@ type = ["pytest-mypy"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.12,<4.0"
-content-hash = "7c9def1ce1754cd0d6067a852a5545067924139db0990775e9e0ac32399f1680"
+content-hash = "d996db3a8769b11cc26db6aa6b2384fb4ff2809a06107413a65df452401c4af6"
