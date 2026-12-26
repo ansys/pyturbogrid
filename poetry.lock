@@ -3053,14 +3053,14 @@ files = [
 
 [[package]]
 name = "panel"
-version = "1.11.0"
+version = "1.11.1"
 description = "The powerful data exploration & web app framework for Python."
 optional = false
 python-versions = ">=3.12"
 groups = ["doc"]
 files = [
-    {file = "panel-1.11.0-py3-none-any.whl", hash = "sha256:519edb0e2d905574cd23b073fbb51e2546b6d160cf11f98bb99cd10b261a2a93"},
-    {file = "panel-1.11.0.tar.gz", hash = "sha256:edbe3a8278e3d54e9a73f86b2f5634d3da42501abe7922aabbc98c0d33b12d31"},
+    {file = "panel-1.11.1-py3-none-any.whl", hash = "sha256:e5fe06fdef0529e72507aa18e3aba7e7aaf73da3de58b08c397f1c212df9e7b5"},
+    {file = "panel-1.11.1.tar.gz", hash = "sha256:f946a7b574ee702e44c813d99093e6f8b91e8aba86e2e16044f7d372cce00f03"},
 ]
 
 [package.dependencies]
@@ -5046,4 +5046,4 @@ type = ["pytest-mypy"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.12,<4.0"
-content-hash = "584e6ef89b4d0732af5f41a470d98169bc599824467c336ceb0c107feedfa7c8"
+content-hash = "acb2ccf48cc64448675b7d99e8badf3d226ee1d98b629e25313b67eca38b65bb"
